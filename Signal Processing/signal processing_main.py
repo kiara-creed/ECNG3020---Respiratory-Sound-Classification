@@ -135,6 +135,25 @@ def show_compare(data, filtered):
     plt.legend()
     plt.show()
     
+def change_bit_depth(audio, bit_depth):
+    if not isinstance(bit_depth, (int, np.integer)) or not 2 <= bit_depth <= 32:
+        raise ValueError("bit_depth must be an integer between 2 and 32")
+
+    #ensuring the samples are within the valid audio amplitude range
+    audio = np.clip(audio, -1.0, 1.0)
+
+    #calculating the quantization levels
+    max_val = 2 ** (bit_depth - 1) - 1
+    min_val = -(2 ** (bit_depth - 1))
+
+    #quantizing the audio samples
+    audio_quantized = np.round(audio * max_val)
+    audio_quantized = np.clip(audio_quantized, min_val, max_val)
+
+    #converting back to normalized floating-point values
+    audio_quantized = audio_quantized / max_val
+
+    return audio_quantized.astype(np.float32)
 
 def main():
     #saying the path to the training json folder in the SPRS folder
@@ -167,6 +186,10 @@ def main():
             #print(f"Processing {json_path.name}")
             df = read_json_file(json_path)
             data, sr = librosa.load(wav_path, sr=8000)  #sampling the audio file at 8kHz
+
+            #changing the bit depth of the sample
+            bit_depth=16
+            data= change_bit_depth(data, bit_depth)
             
             #signal processing
             segments= segment_data(data, df, sr)
