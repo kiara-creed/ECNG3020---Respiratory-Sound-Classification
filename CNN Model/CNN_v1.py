@@ -18,8 +18,9 @@ It does the following functions to each folder:
     - Uses MFCC to extract the features from the audio signal
 Then it does the following
     - Creates a CNN model using the training MFCC outputs
-    - Displays the parameter count of the model
-    - Trains the model and vizualises the model accuracy and model loss for each iteration
+    - Displays the parameter count and size of the model
+    - Trains the model using early stopping
+    - Vizualises the model accuracy and model loss for each iteration
 """
 
 from pathlib import Path
