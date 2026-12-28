@@ -5,7 +5,8 @@ Created on Sun Dec 27 17:24:13 2026
 @author: kiara
 
 Improvements from previous version:
-    - replaced the flatten layer in the CNN model to a global average pooling layer to improve the generalization and memory usage
+    - Replaced the flatten layer in the CNN model to a global average pooling layer to improve the generalization and memory usage
+    - Added the display of a confusion matrix and classfication report to the console
 
 Purpose: This code takes the full SPRSound 2022 training and testing json and wav folders.
 It does the following functions to each folder: 
