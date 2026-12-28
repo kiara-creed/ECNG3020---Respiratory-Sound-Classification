@@ -16,8 +16,9 @@ It does the following functions to each folder:
         ~ If it is shorter then zero padding is used.
         ~ If it is longer then it is cropped to 2s.
     - Uses MFCC to extract the features from the audio signal
+Then it does the following
     - Creates a CNN model using the training MFCC outputs
-    - Displays the parameter count and size of the model
+    - Displays the parameter count of the model
     - Trains the model and vizualises the model accuracy and model loss for each iteration
 """
 
